@@ -1,0 +1,13 @@
+[package]
+name = "laravel-page-window"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Bounded offset pagination for Laravel Rust handlers"
+repository = "https://github.com/byteminus/laravel-page-window"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+serde_urlencoded = "0.7"
