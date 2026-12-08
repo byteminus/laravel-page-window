@@ -5,7 +5,7 @@ Bound the page size and database offset before running a list query. The input t
 ## Install
 
 ```sh
-cargo add --git https://github.com/byteminus/laravel-page-window --tag v0.1.0
+cargo add --git https://github.com/byteminus/laravel-page-window --tag v1.0.0
 ```
 
 ## Handler example
@@ -29,3 +29,6 @@ Register the handler on a GET route. When loading rows, apply the window after a
 Run the example with `cargo run --example http`, then request
 `http://127.0.0.1:3000/?page=3&per_page=15`. The response is
 `offset=30 limit=15`.
+
+
+See the package documentation for Laravel Rust integration. This release documents compatibility with the Laravel Rust 0.2 API.
