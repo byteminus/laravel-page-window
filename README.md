@@ -25,3 +25,7 @@ async fn index(Query(query): Query<PageQuery>) -> Result<String, (StatusCode, St
 ```
 
 Register the handler on a GET route. When loading rows, apply the window after a stable sort that includes a unique tie-breaker. The first page is 1. Missing parameters use page 1 and the configured default size. Invalid parameters and excessive offsets produce an error. Use cursor pagination when clients need to navigate beyond the maximum offset.
+
+Run the example with `cargo run --example http`, then request
+`http://127.0.0.1:3000/?page=3&per_page=15`. The response is
+`offset=30 limit=15`.

@@ -49,11 +49,19 @@ impl PageLimits {
         if default_size == 0 || default_size > max_size {
             return Err(PaginationError::InvalidLimits);
         }
-        Ok(Self { default_size, max_size, max_offset })
+        Ok(Self {
+            default_size,
+            max_size,
+            max_offset,
+        })
     }
 
     pub fn window(self, query: PageQuery) -> Result<PageWindow, PaginationError> {
-        let page_index = query.page.unwrap_or(1).checked_sub(1).ok_or(PaginationError::InvalidPage)?;
+        let page_index = query
+            .page
+            .unwrap_or(1)
+            .checked_sub(1)
+            .ok_or(PaginationError::InvalidPage)?;
         let limit = query.per_page.unwrap_or(self.default_size);
         if limit == 0 || limit > self.max_size {
             return Err(PaginationError::InvalidPageSize);
@@ -73,9 +81,21 @@ mod tests {
     #[test]
     fn resolves_defaults_and_explicit_query() {
         let limits = PageLimits::new(20, 50, 100).unwrap();
-        assert_eq!(limits.window(PageQuery::default()), Ok(PageWindow { offset: 0, limit: 20 }));
+        assert_eq!(
+            limits.window(PageQuery::default()),
+            Ok(PageWindow {
+                offset: 0,
+                limit: 20
+            })
+        );
         let query = serde_urlencoded::from_str("page=3&per_page=15").unwrap();
-        assert_eq!(limits.window(query), Ok(PageWindow { offset: 30, limit: 15 }));
+        assert_eq!(
+            limits.window(query),
+            Ok(PageWindow {
+                offset: 30,
+                limit: 15
+            })
+        );
     }
 
     #[test]
@@ -88,9 +108,15 @@ mod tests {
             ("page=7", PaginationError::OffsetTooLarge),
             ("page=18446744073709551615", PaginationError::OffsetTooLarge),
         ] {
-            assert_eq!(limits.window(serde_urlencoded::from_str(raw).unwrap()), Err(expected));
+            assert_eq!(
+                limits.window(serde_urlencoded::from_str(raw).unwrap()),
+                Err(expected)
+            );
         }
-        assert!(matches!(PageLimits::new(0, 50, 100), Err(PaginationError::InvalidLimits)));
+        assert!(matches!(
+            PageLimits::new(0, 50, 100),
+            Err(PaginationError::InvalidLimits)
+        ));
         assert!(serde_urlencoded::from_str::<PageQuery>("page=-1").is_err());
     }
 }
